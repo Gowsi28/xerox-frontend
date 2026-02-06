@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Xerox Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="center">
+  <!-- Animated Floating Background -->
+  <ul class="floating-bg">
+    <li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li>
+  </ul>
+  <div class="card card-animated animate-fade-in">
+    <h2>📄 Smart Xerox System</h2>
+    <select class="input-animated">
+      <option>Student</option>
+      <option>Admin</option>
+    </select>
+    <input type="text" placeholder="Register No / Admin ID" class="input-animated">
+    <input type="password" placeholder="Password" class="input-animated">
+    <button class="submit-btn animate-bounce-in" onclick="login()">Login</button>
+    <div class="extra-features">
+      <a href="#" class="forgot-link">Forgot Password?</a>
+      <div class="divider"><span>or</span></div>
+      <button class="submit-btn alt-btn" onclick="showHelp()">Need Help?</button>
+    </div>
+  </div>
+  <script>
+    function showHelp() {
+      alert('For assistance, contact support@xerox.com or visit the help desk.');
+    }
+  </script>
+
+<script>
+function login() {
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
+

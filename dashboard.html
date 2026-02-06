@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | Smart Xerox</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-bg">
+  <header class="dashboard-header animate-fade-in">
+    <h1>M.KUMARASAMY COLLEGE OF ENGINEERING</h1>
+    <p>Smart Xerox Management System</p>
+    <div id="shop-status" class="shop-status">Checking shop status...</div>
+  </header>
+  <main class="container animate-slide-up">
+    <!-- Upload Card -->
+    <div class="card card-animated">
+      <h3>📂 Upload Document</h3>
+      <input type="file" id="file" class="input-animated">
+      <label>No. of Copies</label>
+      <input type="number" id="copies" value="1" min="1" class="input-animated">
+      <label>Print Type</label>
+      <select id="printType" class="input-animated">
+        <option>Black & White</option>
+        <option>Color</option>
+      </select>
+      <label>User Type</label>
+      <select id="userType" class="input-animated">
+        <option>Student</option>
+        <option>Admin</option>
+      </select>
+    </div>
+    <!-- Payment Card -->
+    <div class="card card-animated">
+      <h3>💳 Payment</h3>
+      <select id="paymentMode" class="input-animated" onchange="startScanner(this.value)">
+        <option value="">Select Payment Mode</option>
+        <option value="online">Online Payment (QR)</option>
+        <option value="offline">Pay at Xerox Center</option>
+      </select>
+      <!-- QR IMAGE -->
+      <div class="qr-image-box" id="qrBox">
+        <p>Scan this QR to Pay</p>
+        <img src="assets/payment-qr.png" alt="Payment QR" class="qr-img">
+        <small>UPI / GPay / PhonePe</small>
+      </div>
+      <!-- CAMERA SCANNER -->
+      <div class="scanner-frame" id="scannerBox">
+        <p class="scan-text">Verifying Payment...</p>
+        <div id="qr-reader"></div>
+      </div>
+      <p id="paymentStatus" class="status-text"></p>
+    </div>
+  </main>
+  <!-- Submit -->
+  <div class="submit-area animate-bounce-in">
+    <button class="submit-btn" onclick="finalSubmit()">
+      ✅ Place Print Request
+    </button>
+  </div>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // Shop status logic: open 9:00-18:00, else closed
+    function updateShopStatus() {
+      const now = new Date();
+      const hour = now.getHours();
+      const statusDiv = document.getElementById('shop-status');
+      if (!statusDiv) return;
+      if (hour >= 9 && hour < 18) {
+        statusDiv.textContent = '🟢 Shop is Open';
+        statusDiv.className = 'shop-status open';
+      } else {
+        statusDiv.textContent = '🔴 Shop is Closed';
+        statusDiv.className = 'shop-status closed';
+      }
+    }
+    updateShopStatus();
+    setInterval(updateShopStatus, 60000);
+  </script>
+</body>
+</html>
